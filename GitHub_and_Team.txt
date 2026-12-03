@@ -1,0 +1,13 @@
+Sprint 1 - Delta Trading invoice checker
+Team name: Team 1
+
+GitHub repository: https://github.com/MousaAshraf/raya-ai-automation
+
+Team members:
+- Aseel Gamal
+- Mousa Ashraf
+- Toka Khaled
+- Rana Elbadry
+- Mohamed Fikry
+- Omar Sherif
+
