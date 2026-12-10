@@ -14,7 +14,7 @@ Build a UiPath robot that processes open WI4 work items in ACME System 1, downlo
 | Member | Blocks | Responsibility | Additional Responsibility |
 |---|---|---|---|
 | Rana ElBadry | 1–2 | Login and extract Work Items | Logout |
-| Mousa Ashraf Abd El Malak | 3–4 | Filter WI4 and retrieve Vendor Tax ID | Team leadership and submission |
+| Mousa Ashraf Abd El Malak | 3–4 | Filter WI4 and retrieve Vendor Tax ID | Integration Check and submission |
 | Omar Sherif | 5–6 | Navigate to Download Monthly Report and enter Tax ID | Exception email workflow |
 | Toka Khaled Moustafa | 7–8 | Download monthly reports and merge Excel files | Excel validation |
 | Mohamed Fikry | 9–10 | Navigate to Upload Yearly Report, upload and retrieve Upload ID | Main workflow and integration |
