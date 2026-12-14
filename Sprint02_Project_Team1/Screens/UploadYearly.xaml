@@ -1,0 +1,411 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="UploadYearly" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_YearlyFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="in_Year" Type="InArgument(x:Int32)" />
+    <x:Property Name="out_UploadID" Type="OutArgument(x:String)" />
+    <x:Property Name="in_TaxID" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>Windows.Win32.Foundation</x:String>
+      <x:String>Windows.Win32.Graphics.GdiPlus</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze.Contracts</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="&quot;Uploads the yearly Excel file for one vendor and returns the Upload ID shown by ACME.&quot;" DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1486.4,2358.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Chrome ACME System 1 - Upload Yearly Report" sap:VirtualizedContainerService.HintSize="1486.4,2304" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" ScopeGuid="59a0f14d-3df1-4a5f-8247-ab1197c42b16" Version="V2" WindowResize="Maximize">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1452.8,2459.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NGoToUrl DisplayName="Go To URL" sap:VirtualizedContainerService.HintSize="1419.2,114.4" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" Url="https://acme-test.uipath.com/reports/upload " Version="V4" />
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Vendor TaxID'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="1419.2,56.8" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="59a0f14d-3df1-4a5f-8247-ab1197c42b16" Text="[in_TaxID]" Version="V4">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="82wb9g5u0kuaM3x0razVOA" DesignTimeRectangle="344, 472, 606, 42" DesignTimeScaleFactor="1.25" ElementType="InputBox" FuzzySelectorArgument="&lt;webctrl id='vendorTaxID' tag='INPUT' type='text' class='form-control' aaname='' /&gt;" Guid="c1211888-b8ab-4b87-8b23-5c4c87850bee" InformativeScreenshot="14144e4e2fd249bfb51a43582d1f29fa.png" IsResponsive="True" Reference="7kO-aloVgUa4LR5_YgKsQA/zSPPvHrxkE2k0J-JQ0ZP7Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="344, 441, 116, 25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='Vendor TaxID:' check:innerText='Vendor TaxID:' /&gt;" Guid="70f57c45-c7dd-4387-860e-02289b3ebc18" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+                <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                </uix:VerifyExecutionTypeIntoOptions>
+              </uix:NTypeInto.VerifyOptions>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NTypeInto>
+            <uix:NSelectItem DisplayName="Select Item '---'" sap:VirtualizedContainerService.HintSize="1419.2,56.8" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Item="[in_Year.ToString]" ScopeIdentifier="59a0f14d-3df1-4a5f-8247-ab1197c42b16" Version="V4">
+              <uix:NSelectItem.Items>
+                <scg:List x:TypeArguments="x:String" Capacity="3">
+                  <x:String>---</x:String>
+                  <x:String>2026</x:String>
+                  <x:String>2025</x:String>
+                </scg:List>
+              </uix:NSelectItem.Items>
+              <uix:NSelectItem.Target>
+                <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" DesignTimeRectangle="482, 615, 0, 42" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;webctrl id='reportYear' tag='SELECT' /&gt;" Guid="4dbd21a6-fd21-466a-af89-c370a8e06d65" ImageBase64="" InformativeScreenshot="6da18d76d61cb4102e547229044bfaac.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+              </uix:NSelectItem.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NSelectItem>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Select Report File'" sap:VirtualizedContainerService.HintSize="1419.2,56.8" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="59a0f14d-3df1-4a5f-8247-ab1197c42b16" Version="V4">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="uJmk6KkXGk-1-aXDJjpL4Q" DesignTimeRectangle="344, 625, 171, 42" DesignTimeScaleFactor="1.25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='                                                  Select Report File                     ' tag='LABEL' type='' class='btn btn-default' check:innerText='Select Report File' /&gt;" Guid="42237154-a5b1-4441-a196-ae894d2edbe7" InformativeScreenshot="feb2d7b4b1e0875f1eff3bc9ee2808f4.png" Reference="7kO-aloVgUa4LR5_YgKsQA/O8OER5P_00-sxMzW6Zp1NA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="344, 533, 43, 25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Year:' tag='LABEL' type='' class='' check:innerText='Year:' /&gt;" Guid="457ea4d8-61d8-4194-9f3a-e9715c1ea0e1" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NClick>
+            <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Open(1)" sap:VirtualizedContainerService.HintSize="1419.2,56.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_4" ScopeGuid="83acdfec-901c-43c4-8f0a-9534102fb6de" Version="V2">
+              <uix:NApplicationCard.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="649.6,304.8" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'File name'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="616,243.2" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="HardwareEvents" ScopeIdentifier="83acdfec-901c-43c4-8f0a-9534102fb6de" Text="[in_YearlyFilePath + &quot;[k(enter)]&quot;]" Version="V4">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable DesignTimeRectangle="0, 0, 0, 0" ElementType="InputBox" FullSelectorArgument="&lt;wnd cls='Edit' ctrlid='1148' /&gt;" Guid="f400f3e4-fd74-4eaf-84cb-0895b7c26cbb" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                  </Sequence>
+                </ActivityAction>
+              </uix:NApplicationCard.Body>
+              <uix:NApplicationCard.TargetApp>
+                <uix:TargetApp Area="490, 248, 960, 600" ContentHash="oK8xVgGIWU-2bId6r6ersg" FilePath="C:\Program Files\Google\Chrome\Application\chrome.exe" IconBase64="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" InformativeScreenshot="0caa91a95e601c36baface2ad303e527.png" Reference="7kO-aloVgUa4LR5_YgKsQA/ajxnDcFfYEOIKtdMtDVy_Q" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Open' /&gt;" Title="Open" Version="V1" />
+              </uix:NApplicationCard.TargetApp>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NApplicationCard>
+            <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Chrome ACME System 1 - Upload Yearly Report(1)" sap:VirtualizedContainerService.HintSize="1419.2,2057.6" sap2010:WorkflowViewState.IdRef="NApplicationCard_5" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" ScopeGuid="d0810975-e02b-4bb3-b21c-cca488f410b9" Version="V2">
+              <uix:NApplicationCard.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1385.6,1817.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:String" Name="outputText" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Upload Report'" sap:VirtualizedContainerService.HintSize="1352,225.6" sap2010:WorkflowViewState.IdRef="NClick_7" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="d0810975-e02b-4bb3-b21c-cca488f410b9" Version="V4">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="mbAEbMpBUkezw5Ihr8AGLA" DesignTimeRectangle="344, 686, 145, 42" DesignTimeScaleFactor="1.25" ElementType="Button" FuzzySelectorArgument="&lt;webctrl id='buttonUpload' tag='BUTTON' type='button' class='btn btn-primary' aaname='Upload Report' check:innerText='Upload Report' /&gt;" Guid="0321e02f-a2d2-43e0-8bb7-c0bbe9fbf06a" InformativeScreenshot="8d4b27c142e3e4deed84a31fe9b02c9b.png" Reference="7kO-aloVgUa4LR5_YgKsQA/k4T5oR0DGEWtb1IQj7kA0w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="344, 625, 171, 42" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='                                                  Select Report File                     ' tag='LABEL' type='' class='btn btn-default' check:innerText='Select Report File' /&gt;" Guid="c8b29dfd-b5fb-4dd1-90c9-5af0b6564e38" SearchSteps="FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                      <uix:NClick.VerifyOptions>
+                        <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                          <uix:VerifyExecutionOptions.Retry>
+                            <InArgument x:TypeArguments="x:Boolean" />
+                          </uix:VerifyExecutionOptions.Retry>
+                          <uix:VerifyExecutionOptions.Timeout>
+                            <InArgument x:TypeArguments="x:Double" />
+                          </uix:VerifyExecutionOptions.Timeout>
+                        </uix:VerifyExecutionOptions>
+                      </uix:NClick.VerifyOptions>
+                    </uix:NClick>
+                    <uix:NCheckState DisplayName="Check App State 'acme-test.uipath.com sa…'" sap:VirtualizedContainerService.HintSize="1352,668.8" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="d0810975-e02b-4bb3-b21c-cca488f410b9" Version="V4">
+                      <uix:NCheckState.IfExists>
+                        <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,418.4" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NGetText DisplayName="Get Text 'acme-test.uipath.com sa…'" sap:VirtualizedContainerService.HintSize="616,189.6" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="d0810975-e02b-4bb3-b21c-cca488f410b9" TextString="[outputText]" Version="V4">
+                            <uix:NGetText.Target>
+                              <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="xC62sgU8oUSi0nas3PysDA" DesignTimeRectangle="709, 173, 520, 45" DesignTimeScaleFactor="1.25" ElementType="Text" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl role='text' automationid='' /&gt;" Guid="229e35ec-a8f7-4a7b-a0b9-58f5bba0f672" InformativeScreenshot="5a469d7fb74add08ed4f152412586bce.png" Reference="7kO-aloVgUa4LR5_YgKsQA/rH2GaS4leUqnNbdTQWR3xg" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='ACME System 1 - Upload Yearly Report*' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target DesignTimeRectangle="709, 125, 520, 28" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='acme-test.uipath.com says' role='grouping' /&gt;" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='acme-test.uipath.com says' role='grouping' automationid='' check:fulltext='acme-test.uipath.com says' /&gt;" Guid="6eb90563-8ba3-4b5f-a22c-5091b56be1df" SearchSteps="Selector, FuzzySelector" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NGetText.Target>
+                          </uix:NGetText>
+                          <Assign sap:VirtualizedContainerService.HintSize="616,167.2" sap2010:WorkflowViewState.IdRef="Assign_3">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[out_UploadID]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(outputText, "[0-9a-fA-F]{32}").Value]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </uix:NCheckState.IfExists>
+                      <uix:NCheckState.IfNotExists>
+                        <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="649.6,176.8" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Throw Exception="[New TimeoutException(&quot;Upload ID message did not appear for Tax ID &quot; &amp; in_TaxID)]" sap:VirtualizedContainerService.HintSize="616,115.2" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                        </Sequence>
+                      </uix:NCheckState.IfNotExists>
+                      <uix:NCheckState.Target>
+                        <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" DesignTimeRectangle="714, 138, 510, 31" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='acme-test.uipath.com says' role='grouping' /&gt;" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='acme-test.uipath.com says' role='grouping' automationid='' check:fulltext='acme-test.uipath.com says' /&gt;" Guid="527c7b27-a4e6-46be-88ff-e837efe39abf" InformativeScreenshot="6a5fda301618df86baef42d701f173c0.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='ACME System 1 - Upload Yearly Report - Google Chrome' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target DesignTimeRectangle="1144, 248, 80, 49" ElementType="Button" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' automationid='' check:fulltext='OK' /&gt;" Guid="7bdf92d1-08dd-41c5-9304-d286063219bf" SearchSteps="Selector, FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NCheckState.Target>
+                    </uix:NCheckState>
+                    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Chrome ACME System 1 - Upload Yearly Report" sap:VirtualizedContainerService.HintSize="1352,528.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_7" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" ScopeGuid="4e23057b-74f9-4ca1-876c-52d56302a7fb" Version="V2">
+                      <uix:NApplicationCard.Body>
+                        <ActivityAction x:TypeArguments="x:Object">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="649.6,280" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'OK'" sap:VirtualizedContainerService.HintSize="616,218.4" sap2010:WorkflowViewState.IdRef="NClick_8" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="4e23057b-74f9-4ca1-876c-52d56302a7fb" Version="V4">
+                              <uix:NClick.Target>
+                                <uix:TargetAnchorable BrowserURL="acme-test.uipath.com/reports/upload" ContentHash="NhMe6fruika8gyG5vG4UvQ" DesignTimeRectangle="868, 238, 81, 48" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' automationid='' check:fulltext='OK' /&gt;" Guid="b8137ee2-a571-4d44-a6e0-a46d6a116c62" InformativeScreenshot="25aba86c784da7550ce788048dea1d6e.png" Reference="qYfLyDZExUW_Sz9GzZLUfQ/dyxCMZZtm0y-M_Z-ymeEvg" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='ACME System 1 - Upload Yearly Report - Google Chrome' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive">
+                                  <uix:TargetAnchorable.Anchors>
+                                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                      <uix:Target DesignTimeRectangle="438, 128, 511, 31" FullSelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='acme-test.uipath.com says' role='grouping' /&gt;" FuzzySelectorArgument="&lt;ctrl name='acme-test.uipath.com says' role='dialog' /&gt;&lt;ctrl name='acme-test.uipath.com says' role='grouping' automationid='' check:fulltext='acme-test.uipath.com says' /&gt;" Guid="14c8ca6c-9813-433d-869d-5c9a86893aef" SearchSteps="Selector, FuzzySelector" />
+                                    </scg:List>
+                                  </uix:TargetAnchorable.Anchors>
+                                </uix:TargetAnchorable>
+                              </uix:NClick.Target>
+                              <uix:NClick.VerifyOptions>
+                                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                                  <uix:VerifyExecutionOptions.Retry>
+                                    <InArgument x:TypeArguments="x:Boolean" />
+                                  </uix:VerifyExecutionOptions.Retry>
+                                  <uix:VerifyExecutionOptions.Timeout>
+                                    <InArgument x:TypeArguments="x:Double" />
+                                  </uix:VerifyExecutionOptions.Timeout>
+                                </uix:VerifyExecutionOptions>
+                              </uix:NClick.VerifyOptions>
+                            </uix:NClick>
+                          </Sequence>
+                        </ActivityAction>
+                      </uix:NApplicationCard.Body>
+                      <uix:NApplicationCard.TargetApp>
+                        <uix:TargetApp Area="63, 63, 1386, 1071" BrowserType="Chrome" ContentHash="Iz3Nov66a06odLqd80MNGQ" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAShSURBVFhHvdd7TFNXHAfw3wbr7NQ94hLnGImTbOJI/GeaZX9sYXMbM5mL8Q/3z2RGk4mbZhth5SVCebT1AmXjoZY9NAiCzJDoyPbHImAVevu6t71t54CWRxYqdEBFnCYE+C3nXm+53NBOsPWPb8gp9/T3yem55wGgYYZBw9wGDTP1iENqDgFoGAyljMS+0I567EIN6WegYYKhhtqGkG9GOGaJTfJJzAJCx9ecIIAp0DL8P9MueFsN3Pi+3Kv+jOwVRuyb1enPyDMKIW1Vlz9DS48dyOwYKYFSO0IxP9KTAoCIjltwT9vgDgM3DrlX/ZC9woh9szr9kGcUQtqqLj9o6THI7BgBxQkW4bgVQSsFFFvx3Wbv0VgDfnRObIkngCI5oMiKO1t9X0YLMDozv2lbras7tcVrkAIMzPirYQFpUQIg4vNxOgfCF0aEQ0Y81j16WQTozWPhAR/9sgBIrHPXKyknA2ob836rr1peSMzWn/4yQrHN+nSlk4srZQ6Svl0376bDwU6EKg7h624EHYsioMIcCA/YdXEBoCx33IUiG0K2Cbed7Q3IC4tJqHUj5JgQSmwIavuZ+wBI+uEGwpFrfNp8U+plA57RcyYosSPkmfHNxr4r8sJiNp3yzPLvtsaOz33HFUoAUNA5sieHDrzW5psKzYHTkebAIkAlZ5YAOuWFJYB58gwBrC53FskAkEMHYOzfucdEQL1jInYAhY4NATae9KCyxIZPUSwm1rmrREADNxllwGnPnAhQSkZgrd6J8K2JX4IVlIMSAU3u6ANCIyAFJNa5EQos/Ob2QrWrSAQ0RhuQFAbwEnk7CKDUjuu/XwHgWf0DA5b8CVYE+FgCWHXCYeF3rXwzbm/o65AXFpNc75nhAVp+r1c/FEC6Eq7VO91QbENQmXBHi/d3eWExiScXCq2udJY/FODt894Q4LPfhi/DNz0IWT34RlO/X15YTDzl5LdyyKaxmgkcFgEv1qwA8FbjAuCMZ/IQv5SSTSXfjL23Z16WF59H3Aq5NFmC+ddt6M7MBhGwvtq1fMB7LYsAoKxwIORahIcLrZh/7eb+cksgufnP4JacrhEVv1eUMghHruPrjX23hu7M8H0jjUBDJMCHku2YANr/nj4Mn14RzotkPmTTqKhwCu0sk3CGJEU+N2JwDj+QAhLJHCA/TZkdN1S7Cx9oBJYAwCftw3bI7EH4qlvoRHY+csAstCL5XKG24r4/RqjgHIIUAFoW4eh1fhJDKVMnApo9ywdA+8D09r1tA7+uoxy4hmIxXsdigp6bTr80eG743qxi+N4syAHvnO+/lVTjmt1s8GBqk1clAs5yETajCADY2zYA6ygHrKFYiNexkKDnIP3SIJDiYQCQVOOCzQYPpDZ5Q9vxKSYCIK3VFzqUxgrws2MiOSxgZ6tv1yMAwJPUUsfyAgvuvjhQduFGcGOVJZBSTi8ORQdSKulAis40yrcrl3jm/1LL/PMKRY/tjicTVG0NXUyEq1kZg3FaFldRDnxcyyIZpmjnCTL0GlZYO4TrIH81ExrkrkauS+T1IrpYRPxu2eW0nx8KDRPgo73/NxZZ/N2kZu9/PqMYP3lO0UYAAAAASUVORK5CYII=" InformativeScreenshot="5872d41c2f21137f183e760fbaeec9d2.jpg" Reference="qYfLyDZExUW_Sz9GzZLUfQ/T9_w8ZnuRkiK2u_jrHN7zA" Selector="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" Title="ACME System 1 - Upload Yearly Report" Url="https://acme-test.uipath.com/reports/upload" Version="V1" />
+                      </uix:NApplicationCard.TargetApp>
+                    </uix:NApplicationCard>
+                    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Chrome ACME System 1 - Dashboard(1)" sap:VirtualizedContainerService.HintSize="1352,332.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_8" InteractionMode="DebuggerApi" OpenMode="IfNotOpen" ScopeGuid="f617e72e-ff3f-4348-afe0-da2974ca9049" Version="V2">
+                      <uix:NApplicationCard.Body>
+                        <ActivityAction x:TypeArguments="x:Object">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="649.6,91.2" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Sequence>
+                        </ActivityAction>
+                      </uix:NApplicationCard.Body>
+                      <uix:NApplicationCard.TargetApp>
+                        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" ContentHash="6KPXpCzPr0KGwzhEOpQCOQ" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAShSURBVFhHvdd7TFNXHAfw3wbr7NQ94hLnGImTbOJI/GeaZX9sYXMbM5mL8Q/3z2RGk4mbZhth5SVCebT1AmXjoZY9NAiCzJDoyPbHImAVevu6t71t54CWRxYqdEBFnCYE+C3nXm+53NBOsPWPb8gp9/T3yem55wGgYYZBw9wGDTP1iENqDgFoGAyljMS+0I567EIN6WegYYKhhtqGkG9GOGaJTfJJzAJCx9ecIIAp0DL8P9MueFsN3Pi+3Kv+jOwVRuyb1enPyDMKIW1Vlz9DS48dyOwYKYFSO0IxP9KTAoCIjltwT9vgDgM3DrlX/ZC9woh9szr9kGcUQtqqLj9o6THI7BgBxQkW4bgVQSsFFFvx3Wbv0VgDfnRObIkngCI5oMiKO1t9X0YLMDozv2lbras7tcVrkAIMzPirYQFpUQIg4vNxOgfCF0aEQ0Y81j16WQTozWPhAR/9sgBIrHPXKyknA2ob836rr1peSMzWn/4yQrHN+nSlk4srZQ6Svl0376bDwU6EKg7h624EHYsioMIcCA/YdXEBoCx33IUiG0K2Cbed7Q3IC4tJqHUj5JgQSmwIavuZ+wBI+uEGwpFrfNp8U+plA57RcyYosSPkmfHNxr4r8sJiNp3yzPLvtsaOz33HFUoAUNA5sieHDrzW5psKzYHTkebAIkAlZ5YAOuWFJYB58gwBrC53FskAkEMHYOzfucdEQL1jInYAhY4NATae9KCyxIZPUSwm1rmrREADNxllwGnPnAhQSkZgrd6J8K2JX4IVlIMSAU3u6ANCIyAFJNa5EQos/Ob2QrWrSAQ0RhuQFAbwEnk7CKDUjuu/XwHgWf0DA5b8CVYE+FgCWHXCYeF3rXwzbm/o65AXFpNc75nhAVp+r1c/FEC6Eq7VO91QbENQmXBHi/d3eWExiScXCq2udJY/FODt894Q4LPfhi/DNz0IWT34RlO/X15YTDzl5LdyyKaxmgkcFgEv1qwA8FbjAuCMZ/IQv5SSTSXfjL23Z16WF59H3Aq5NFmC+ddt6M7MBhGwvtq1fMB7LYsAoKxwIORahIcLrZh/7eb+cksgufnP4JacrhEVv1eUMghHruPrjX23hu7M8H0jjUBDJMCHku2YANr/nj4Mn14RzotkPmTTqKhwCu0sk3CGJEU+N2JwDj+QAhLJHCA/TZkdN1S7Cx9oBJYAwCftw3bI7EH4qlvoRHY+csAstCL5XKG24r4/RqjgHIIUAFoW4eh1fhJDKVMnApo9ywdA+8D09r1tA7+uoxy4hmIxXsdigp6bTr80eG743qxi+N4syAHvnO+/lVTjmt1s8GBqk1clAs5yETajCADY2zYA6ygHrKFYiNexkKDnIP3SIJDiYQCQVOOCzQYPpDZ5Q9vxKSYCIK3VFzqUxgrws2MiOSxgZ6tv1yMAwJPUUsfyAgvuvjhQduFGcGOVJZBSTi8ORQdSKulAis40yrcrl3jm/1LL/PMKRY/tjicTVG0NXUyEq1kZg3FaFldRDnxcyyIZpmjnCTL0GlZYO4TrIH81ExrkrkauS+T1IrpYRPxu2eW0nx8KDRPgo73/NxZZ/N2kZu9/PqMYP3lO0UYAAAAASUVORK5CYII=" InformativeScreenshot="a471e2fb3c6f830cce3b258eda510060.jpg" Reference="qYfLyDZExUW_Sz9GzZLUfQ/p4ly3sVyQk6S3N_Mp1ixpA" Selector="&lt;html app='chrome.exe' title='ACME System 1 - Dashboard' /&gt;" Title="ACME System 1 - Dashboard" Url="https://acme-test.uipath.com/" Version="V1" />
+                      </uix:NApplicationCard.TargetApp>
+                    </uix:NApplicationCard>
+                  </Sequence>
+                </ActivityAction>
+              </uix:NApplicationCard.Body>
+              <uix:NApplicationCard.TargetApp>
+                <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" ContentHash="dxUkszOFZUCTmyVCtFVGAA" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAShSURBVFhHvdd7TFNXHAfw3wbr7NQ94hLnGImTbOJI/GeaZX9sYXMbM5mL8Q/3z2RGk4mbZhth5SVCebT1AmXjoZY9NAiCzJDoyPbHImAVevu6t71t54CWRxYqdEBFnCYE+C3nXm+53NBOsPWPb8gp9/T3yem55wGgYYZBw9wGDTP1iENqDgFoGAyljMS+0I567EIN6WegYYKhhtqGkG9GOGaJTfJJzAJCx9ecIIAp0DL8P9MueFsN3Pi+3Kv+jOwVRuyb1enPyDMKIW1Vlz9DS48dyOwYKYFSO0IxP9KTAoCIjltwT9vgDgM3DrlX/ZC9woh9szr9kGcUQtqqLj9o6THI7BgBxQkW4bgVQSsFFFvx3Wbv0VgDfnRObIkngCI5oMiKO1t9X0YLMDozv2lbras7tcVrkAIMzPirYQFpUQIg4vNxOgfCF0aEQ0Y81j16WQTozWPhAR/9sgBIrHPXKyknA2ob836rr1peSMzWn/4yQrHN+nSlk4srZQ6Svl0376bDwU6EKg7h624EHYsioMIcCA/YdXEBoCx33IUiG0K2Cbed7Q3IC4tJqHUj5JgQSmwIavuZ+wBI+uEGwpFrfNp8U+plA57RcyYosSPkmfHNxr4r8sJiNp3yzPLvtsaOz33HFUoAUNA5sieHDrzW5psKzYHTkebAIkAlZ5YAOuWFJYB58gwBrC53FskAkEMHYOzfucdEQL1jInYAhY4NATae9KCyxIZPUSwm1rmrREADNxllwGnPnAhQSkZgrd6J8K2JX4IVlIMSAU3u6ANCIyAFJNa5EQos/Ob2QrWrSAQ0RhuQFAbwEnk7CKDUjuu/XwHgWf0DA5b8CVYE+FgCWHXCYeF3rXwzbm/o65AXFpNc75nhAVp+r1c/FEC6Eq7VO91QbENQmXBHi/d3eWExiScXCq2udJY/FODt894Q4LPfhi/DNz0IWT34RlO/X15YTDzl5LdyyKaxmgkcFgEv1qwA8FbjAuCMZ/IQv5SSTSXfjL23Z16WF59H3Aq5NFmC+ddt6M7MBhGwvtq1fMB7LYsAoKxwIORahIcLrZh/7eb+cksgufnP4JacrhEVv1eUMghHruPrjX23hu7M8H0jjUBDJMCHku2YANr/nj4Mn14RzotkPmTTqKhwCu0sk3CGJEU+N2JwDj+QAhLJHCA/TZkdN1S7Cx9oBJYAwCftw3bI7EH4qlvoRHY+csAstCL5XKG24r4/RqjgHIIUAFoW4eh1fhJDKVMnApo9ywdA+8D09r1tA7+uoxy4hmIxXsdigp6bTr80eG743qxi+N4syAHvnO+/lVTjmt1s8GBqk1clAs5yETajCADY2zYA6ygHrKFYiNexkKDnIP3SIJDiYQCQVOOCzQYPpDZ5Q9vxKSYCIK3VFzqUxgrws2MiOSxgZ6tv1yMAwJPUUsfyAgvuvjhQduFGcGOVJZBSTi8ORQdSKulAis40yrcrl3jm/1LL/PMKRY/tjicTVG0NXUyEq1kZg3FaFldRDnxcyyIZpmjnCTL0GlZYO4TrIH81ExrkrkauS+T1IrpYRPxu2eW0nx8KDRPgo73/NxZZ/N2kZu9/PqMYP3lO0UYAAAAASUVORK5CYII=" InformativeScreenshot="7136529936948bc77e40b0129b94aa56.jpg" Reference="7kO-aloVgUa4LR5_YgKsQA/TPpyyJmYo0ql7Wiek9NRoQ" Selector="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" Title="ACME System 1 - Upload Yearly Report" Url="https://acme-test.uipath.com/reports/upload" Version="V1" />
+              </uix:NApplicationCard.TargetApp>
+            </uix:NApplicationCard>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" ContentHash="Rm8c9RTtoEKJPwocJo2-Hw" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAShSURBVFhHvdd7TFNXHAfw3wbr7NQ94hLnGImTbOJI/GeaZX9sYXMbM5mL8Q/3z2RGk4mbZhth5SVCebT1AmXjoZY9NAiCzJDoyPbHImAVevu6t71t54CWRxYqdEBFnCYE+C3nXm+53NBOsPWPb8gp9/T3yem55wGgYYZBw9wGDTP1iENqDgFoGAyljMS+0I567EIN6WegYYKhhtqGkG9GOGaJTfJJzAJCx9ecIIAp0DL8P9MueFsN3Pi+3Kv+jOwVRuyb1enPyDMKIW1Vlz9DS48dyOwYKYFSO0IxP9KTAoCIjltwT9vgDgM3DrlX/ZC9woh9szr9kGcUQtqqLj9o6THI7BgBxQkW4bgVQSsFFFvx3Wbv0VgDfnRObIkngCI5oMiKO1t9X0YLMDozv2lbras7tcVrkAIMzPirYQFpUQIg4vNxOgfCF0aEQ0Y81j16WQTozWPhAR/9sgBIrHPXKyknA2ob836rr1peSMzWn/4yQrHN+nSlk4srZQ6Svl0376bDwU6EKg7h624EHYsioMIcCA/YdXEBoCx33IUiG0K2Cbed7Q3IC4tJqHUj5JgQSmwIavuZ+wBI+uEGwpFrfNp8U+plA57RcyYosSPkmfHNxr4r8sJiNp3yzPLvtsaOz33HFUoAUNA5sieHDrzW5psKzYHTkebAIkAlZ5YAOuWFJYB58gwBrC53FskAkEMHYOzfucdEQL1jInYAhY4NATae9KCyxIZPUSwm1rmrREADNxllwGnPnAhQSkZgrd6J8K2JX4IVlIMSAU3u6ANCIyAFJNa5EQos/Ob2QrWrSAQ0RhuQFAbwEnk7CKDUjuu/XwHgWf0DA5b8CVYE+FgCWHXCYeF3rXwzbm/o65AXFpNc75nhAVp+r1c/FEC6Eq7VO91QbENQmXBHi/d3eWExiScXCq2udJY/FODt894Q4LPfhi/DNz0IWT34RlO/X15YTDzl5LdyyKaxmgkcFgEv1qwA8FbjAuCMZ/IQv5SSTSXfjL23Z16WF59H3Aq5NFmC+ddt6M7MBhGwvtq1fMB7LYsAoKxwIORahIcLrZh/7eb+cksgufnP4JacrhEVv1eUMghHruPrjX23hu7M8H0jjUBDJMCHku2YANr/nj4Mn14RzotkPmTTqKhwCu0sk3CGJEU+N2JwDj+QAhLJHCA/TZkdN1S7Cx9oBJYAwCftw3bI7EH4qlvoRHY+csAstCL5XKG24r4/RqjgHIIUAFoW4eh1fhJDKVMnApo9ywdA+8D09r1tA7+uoxy4hmIxXsdigp6bTr80eG743qxi+N4syAHvnO+/lVTjmt1s8GBqk1clAs5yETajCADY2zYA6ygHrKFYiNexkKDnIP3SIJDiYQCQVOOCzQYPpDZ5Q9vxKSYCIK3VFzqUxgrws2MiOSxgZ6tv1yMAwJPUUsfyAgvuvjhQduFGcGOVJZBSTi8ORQdSKulAis40yrcrl3jm/1LL/PMKRY/tjicTVG0NXUyEq1kZg3FaFldRDnxcyyIZpmjnCTL0GlZYO4TrIH81ExrkrkauS+T1IrpYRPxu2eW0nx8KDRPgo73/NxZZ/N2kZu9/PqMYP3lO0UYAAAAASUVORK5CYII=" InformativeScreenshot="882934c2392d9ab950ed5be90ccf8c2d.jpg" Reference="7kO-aloVgUa4LR5_YgKsQA/Zg2RRaViD0-L_kKmIX72Tw" Selector="&lt;html app='chrome.exe' title='ACME System 1 - Upload Yearly Report' /&gt;" Title="ACME System 1 - Upload Yearly Report" Url="https://acme-test.uipath.com/reports/upload" Version="V1" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

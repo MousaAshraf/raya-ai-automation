@@ -1,0 +1,3 @@
+InvoiceNumber,Item,Amount,Tax,Total,Currency,Date
+731640,"IT Support",232281,46456.2,278737,USD,2017-04-03
+729587,"Waste management services",160519,32103.8,192623,CAD,2017-04-14

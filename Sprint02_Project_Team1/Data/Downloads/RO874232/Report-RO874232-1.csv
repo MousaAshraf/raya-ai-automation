@@ -1,0 +1,4 @@
+InvoiceNumber,Item,Amount,Tax,Total,Currency,Date
+815745,"Beverages and Catering",139857,27971.4,167828,EUR,2017-01-18
+184880,"IT Support",261912,52382.4,314294,USD,2017-01-24
+291846,"Professional Services",89082,17816.4,106898,CAD,2017-01-28

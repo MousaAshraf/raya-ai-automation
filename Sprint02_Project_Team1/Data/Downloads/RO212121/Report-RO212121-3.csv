@@ -1,0 +1,3 @@
+InvoiceNumber,Item,Date,Amount,Tax,Total,Currency
+458963,"Professional Services",2017-03-07,295964,59192.8,355157,CAD
+854959,"Professional Services",2017-03-07,20940,4188,25128,USD

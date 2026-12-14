@@ -1,0 +1,3 @@
+InvoiceNumber,Item,Amount,Tax,Total,Currency,Date
+400956,"Beverages and Catering",89743,17948.6,107692,CAD,2017-10-16
+385431,"Beverages and Catering",130455,26091,156546,RON,2017-10-15

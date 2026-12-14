@@ -1,0 +1,4 @@
+InvoiceNumber,Item,Amount,Tax,Total,Currency,Date
+822464,"Concierge Services",184375,36875,221250,EUR,2017-01-11
+717307,"Various paper supplies",144595,28919,173514,USD,2017-01-02
+443623,"Concierge Services",210059,42011.8,252071,USD,2017-01-17
